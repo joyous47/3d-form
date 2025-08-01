@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <script src="https://cdn.tailwindcs.com"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+        body {
+            background: #e0e5ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+        }
+        .container {
+            background: #e0e5ec;
+            padding: 1rem;
+            border-radius: 20px;
+            box-shadow: 8px 8px 25px #bec3c9, -8px -8px 25px #ffffff;
+            width: 100%;
+            max-width: 400px;
+            overflow-y: auto;
+        }
+        h2 {
+            text-align: center;
+            color: #555;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .input-group {
+            margin-bottom: 0.7rem;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 0.2rem;
+            font-size: 13px;
+            color: #555;
+            padding-left: 5%;
+        }
+        .input-group input {
+            width: 90%;
+            margin: 0 auto;
+            display: block;
+            padding: 0.5rem;
+            border-radius: 6px;
+            border: none;
+            background: #e0e5ec;
+            box-shadow: inset 2px 2px 5px #bec3c9, inset -2px -2px 5px #ffffff;
+            font-size: 12px;
+            color: #333;
+        }
+        .form-btn {
+            width: 90%;
+            display: block;
+            margin: 0.7rem auto 0.7rem auto;
+            padding: 0.6rem;
+            border: none;
+            border-radius: 10px;
+            background: #e0e5ec;
+            box-shadow: 4px 4px 8px #bec3c9, -4px -4px 8px #ffffff;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            color: #444;
+            transition: all 0.2s ease-in-out;
+        }
+        .form-btn:hover {
+            box-shadow: 6px 6px 12px #bec3c9, -6px -6px 12px #ffffff;
+            transform: translateY(-1px);
+        }
+        .form-btn i {
+            margin-right: 5px;
+            font-size: 0.9em;
+        }
+        .or {
+            text-align: center;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 13px;
+            color: #777;
+            position: relative;
+        }
+        .or::before, .or::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            height: 1px;
+            background-color: #ccc;
+        }
+        .or::before {
+            left: 5%;
+            width: calc(45% - 0.5rem);
+        }
+        .or::after {
+            right: 5%;
+            width: calc(45% - 0.5rem);
+        }
+        .social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            background: #e0e5ec;
+            border-radius: 50%;
+            box-shadow: 4px 4px 8px #bec3c9, -4px -4px 8px #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            color: #666;
+        }
+        .social-icon:hover {
+            box-shadow: inset 2px 2px 5px #bec3c9, inset -2px -2px 5px #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            box-shadow: inset 1px 1px 4px #bec3c9, inset -1px -1px 4px #ffffff, 0 0 0 2px rgba(0, 123, 255, 0.2);
+        }
+        .input-error {
+            border: 1px solid #ef4444;
+            box-shadow: inset 2px 2px 5px #bec3c9, inset -2px -2px 5px #ffffff, 0 0 0 2px rgba(239, 68, 68, 0.2);
+        }
+        .error-message {
+            color: #ef4444;
+            font-size: 0.75rem;
+            margin-top: 0.3rem;
+            text-align: right;
+            width: 90%;
+            margin: 0 auto;
+        }
+        .message-box {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.1), 0 1px 3px -1px rgba(0, 0, 0, 0.06);
+            min-width: 200px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        .message-box.success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .message-box.error {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <div id="messageBox" class="message-box"></div>
+    <div class="container">
+        <h2>Register</h2>
+        <form id="userForm" class="space-y-4">
+            <div class="input-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" placeholder="John">
+                <p id="firstNameError" class="error-message"></p>
+            </div>
+            <div class="input-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" placeholder="Doe">
+                <p id="lastNameError" class="error-message"></p>
+            </div>
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="you@example.com">
+                <p id="emailError" class="error-message"></p>
+            </div>
+            <div class="input-group">
+                <label for="date">Date</label>
+                <input type="date" id="date">
+                <p id="dateError" class="error-message"></p>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password">
+                <p id="passwordError" class="error-message"></p>
+            </div>
+            <div class="input-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword">
+                <p id="confirmPasswordError" class="error-message"></p>
+            </div>
+            <button type="submit" class="form-btn">
+                <i>👤✨</i> Register
+            </button>
+            <button type="button" id="loginBtn" class="form-btn">
+                <i>🔑</i> Login
+            </button>
+            <div class="or">Or sign up/in with</div>
+            <div class="social">
+                <div class="social-icon">G</div>
+                <div class="social-icon">f</div>
+                <div class="social-icon">X</div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const userForm = document.getElementById('userForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const messageBox = document.getElementById('messageBox');
+
+        function displayMessage(type, message) {
+            messageBox.textContent = message;
+            messageBox.className = `message-box ${type}`;
+            messageBox.style.display = 'block';
+            setTimeout(() => {
+                messageBox.style.display = 'none';
+                messageBox.textContent = '';
+                messageBox.className = 'message-box';
+            }, 3000);
+        }
+
+        function clearError(inputElement, errorElement) {
+            errorElement.textContent = '';
+            inputElement.classList.remove('input-error');
+        }
+
+        function showError(inputElement, errorElement, message) {
+            errorElement.textContent = message;
+            inputElement.classList.add('input-error');
+        }
+
+        userForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            let isValid = true;
+
+            const firstNameInput = document.getElementById('firstName');
+            const lastNameInput = document.getElementById('lastName');
+            const emailInput = document.getElementById('email');
+            const dateInput = document.getElementById('date');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+
+            const firstNameError = document.getElementById('firstNameError');
+            const lastNameError = document.getElementById('lastNameError');
+            const emailError = document.getElementById('emailError');
+            const dateError = document.getElementById('dateError');
+            const passwordError = document.getElementById('passwordError');
+            const confirmPasswordError = document.getElementById('confirmPasswordError');
+
+            clearError(firstNameInput, firstNameError);
+            clearError(lastNameInput, lastNameError);
+            clearError(emailInput, emailError);
+            clearError(dateInput, dateError);
+            clearError(passwordInput, passwordError);
+            clearError(confirmPasswordInput, confirmPasswordError);
+
+            if (firstNameInput.value.trim() === '') {
+                showError(firstNameInput, firstNameError, 'First Name is required.');
+                isValid = false;
+            }
+
+            if (lastNameInput.value.trim() === '') {
+                showError(lastNameInput, lastNameError, 'Last Name is required.');
+                isValid = false;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailInput.value.trim() === '') {
+                showError(emailInput, emailError, 'Email is required.');
+                isValid = false;
+            } else if (!emailRegex.test(emailInput.value.trim())) {
+                showError(emailInput, emailError, 'Please enter a valid email address.');
+                isValid = false;
+            }
+
+            if (dateInput.value.trim() === '') {
+                showError(dateInput, dateError, 'Date is required.');
+                isValid = false;
+            } else {
+                const selectedDate = new Date(dateInput.value);
+                const today = new Date();
+                if (selectedDate > today) {
+                    showError(dateInput, dateError, 'Date cannot be in the future.');
+                    isValid = false;
+                }
+            }
+
+            if (passwordInput.value.length < 8) {
+                showError(passwordInput, passwordError, 'Password must be at least 8 characters long.');
+                isValid = false;
+            }
+
+            if (confirmPasswordInput.value.trim() === '') {
+                showError(confirmPasswordInput, confirmPasswordError, 'Confirm Password is required.');
+                isValid = false;
+            } else if (passwordInput.value !== confirmPasswordInput.value) {
+                showError(confirmPasswordInput, confirmPasswordError, 'Passwords do not match.');
+                isValid = false;
+            }
+
+            if (isValid) {
+                displayMessage('success', `Registration successful for ${firstNameInput.value} ${lastNameInput.value}!`);
+                userForm.reset();
+            } else {
+                displayMessage('error', 'Please correct the errors in the form.');
+            }
+        });
+
+        loginBtn.addEventListener('click', function() {
+            displayMessage('success', 'Login button clicked! (Implement your login logic here)');
+            userForm.reset();
+            // In a real application, you might clear errors and potentially show a login specific form or redirect
+            const allInputs = userForm.querySelectorAll('input');
+            const allErrors = userForm.querySelectorAll('.error-message');
+            allInputs.forEach((input, index) => clearError(input, allErrors[index]));
+        });
+    </script>
+</body>
+</html>
